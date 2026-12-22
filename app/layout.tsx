@@ -1,14 +1,7 @@
 import type { Metadata } from "next";
-import { Outfit } from "next/font/google";
-import ScrollProgressTiles from "./components/ScrollProgressTiles";
+import "@fontsource-variable/outfit/index.css";
 import "./globals.css";
 
-const outfit = Outfit({
-  variable: "--font-outfit",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  display: "swap",
-});
 
 /* ── SEO & Open-Graph metadata ── */
 const siteUrl = "https://stoltzfuscustomtiles.com";
@@ -49,7 +42,7 @@ export const metadata: Metadata = {
     description,
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/showers.jpg",
         width: 1200,
         height: 630,
         alt: "Stoltzfus Custom Tile – Expert Tile Installation in Lancaster County",
@@ -60,7 +53,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    images: ["/og-image.jpg"],
+    images: ["/showers.jpg"],
   },
   robots: {
     index: true,
@@ -122,12 +115,11 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${outfit.variable} antialiased`}
+        className="antialiased"
       >
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
-        <ScrollProgressTiles />
         {children}
       </body>
     </html>
