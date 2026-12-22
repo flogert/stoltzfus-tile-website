@@ -2,6 +2,7 @@
 
 /* ── Design Tokens ── */
 :root {
+  --font-outfit: "Outfit Variable", sans-serif;
   /* Brand palette – Slate + Teal accent */
   --color-slate-950: #020617;
   --color-slate-900: #0f172a;
