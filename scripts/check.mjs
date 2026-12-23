@@ -46,9 +46,11 @@ for(const width of [320,390,430,768,1440]){
  await first.tap();await page.waitForSelector('dialog[open]');
  if(width===390)await scan('dialog');
  const cd=await page.context().newCDPSession(page);
- const r=await page.locator('dialog img').boundingBox();
  for(const dir of [1,-1]){
- for(let i=0;i<=6;i++)await cd.send('Input.dispatchTouchEvent',{type:i===0?'touchStart':i===6?'touchEnd':'touchMove',touchPoints:i===6?[]:[{x:r.x+r.width*(.5+dir*(.3-i*.12)),y:r.y+r.height/2}]});
+ const viewer=page.locator("dialog .full");
+ await viewer.evaluate(async el=>{ await Promise.all(el.closest("dialog").getAnimations({subtree:true}).map(a=>a.finished)); });
+ const r=await viewer.boundingBox();
+ for(let i=0;i<=6;i++){await new Promise(resolve=>setTimeout(resolve,36));await cd.send('Input.dispatchTouchEvent',{type:i===0?'touchStart':i===6?'touchEnd':'touchMove',touchPoints:i===6?[]:[{x:r.x+r.width*(.5+dir*(.3-i*.12)),y:r.y+r.height/2}]});}
  await page.waitForSelector('dialog img[alt*="'+(dir===1?'shelves':'Two shower')+'"]');
  }
  await page.keyboard.press('ArrowLeft');await page.waitForSelector('dialog img[alt*="skylight"]');

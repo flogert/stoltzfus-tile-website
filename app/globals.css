@@ -121,3 +121,4 @@ dialog a{display:inline-block;padding:12px}
  html{scroll-padding-top:88px}
  body:has(#contact:target) .nav>.button{display:none}
 }
+.full{touch-action:pan-y pinch-zoom}
