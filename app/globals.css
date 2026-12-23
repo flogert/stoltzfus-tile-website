@@ -188,3 +188,43 @@ body {
   pointer-events: none;
   background: linear-gradient(to bottom, #f8fafc, #e2e8f0);
 }
+
+/* Portfolio controls and image transitions */
+#gallery button:focus-visible, dialog button:focus-visible, dialog a:focus-visible {
+  outline: 3px solid #b55920;
+  outline-offset: 4px;
+}
+dialog button:focus-visible, dialog a:focus-visible { outline-color: #ffdc98 }
+html:has(dialog[open]) { overflow: hidden }
+#gallery button[aria-pressed] { min-height: 46px; padding-inline: .8rem; border-radius: 2rem; border: 1px solid #a1ada6 }
+#gallery button[aria-pressed=true] { color: white; background: #163933; border-color: #163933 }
+@media(max-width: 639px) {
+  #gallery button[aria-pressed] { padding-inline: 2px; font-size: clamp(.8rem,3.5vw,.94rem) }
+  #gallery { padding-block: 2.5rem }
+  header a { min-height: 44px; display: flex; align-items: center }
+  header a:first-child { column-gap: 6px }
+  header > a:first-child > span { font-size: 1.3rem }
+  header > a:last-child { padding-inline: 8px }
+}
+@keyframes project-in {
+  from { opacity: 0; transform: translateY(14px) }
+  to { opacity: 1; transform: none }
+}
+@keyframes photo-in {
+  from { opacity: .35; transform: scale(1.025) }
+  to { opacity: 1; transform: none }
+}
+@media(prefers-reduced-motion:no-preference) {
+  #gallery button[aria-pressed] { transition: color .22s, background-color .22s, border-color .22s }
+  #gallery button[aria-pressed=false]:hover { background-color: #e2ebe5 }
+  .project-card { animation: project-in .48s cubic-bezier(.2,.7,.25,1) backwards }
+  .project-card img, .project-card .expand { transition: transform .6s cubic-bezier(.2,.7,.25,1) }
+  .project-card:is(:hover,:focus-visible) img { transform: scale(1.045) }
+  .project-card:is(:hover,:focus-visible) .expand { transform: translate(3px,-3px) }
+  dialog[open] img { animation: photo-in .32s ease-out }
+  dialog[open] { animation: project-in .25s ease-out }
+}
+@media(prefers-reduced-motion:reduce) {
+  html, html.scroll-smooth { scroll-behavior: auto }
+  #gallery *, dialog * { animation: none !important; transition: none !important }
+}
