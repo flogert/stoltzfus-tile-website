@@ -1,9 +1,10 @@
 1:"$Sreact.fragment"
-2:I[47257,["/stoltzfus-tile-website/_next/static/chunks/ff1a16fafef87110.js","/stoltzfus-tile-website/_next/static/chunks/d2be314c3ece3fbe.js"],"ClientPageRoot"]
-3:I[31713,["/stoltzfus-tile-website/_next/static/chunks/07c4b78427f390ab.js","/stoltzfus-tile-website/_next/static/chunks/6fd761b4754d8771.js"],"default"]
-6:I[97367,["/stoltzfus-tile-website/_next/static/chunks/ff1a16fafef87110.js","/stoltzfus-tile-website/_next/static/chunks/d2be314c3ece3fbe.js"],"OutletBoundary"]
-7:"$Sreact.suspense"
-0:{"buildId":"VWBu-1bO6zVBL2ZDfghvC","rsc":["$","$1","c",{"children":[["$","$L2",null,{"Component":"$3","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@4","$@5"]}}],[["$","script","script-0",{"src":"/stoltzfus-tile-website/_next/static/chunks/07c4b78427f390ab.js","async":true}],["$","script","script-1",{"src":"/stoltzfus-tile-website/_next/static/chunks/6fd761b4754d8771.js","async":true}]],["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],"loading":null,"isPartial":false}
-4:{}
-5:"$0:rsc:props:children:0:props:serverProvidedParams:params"
-8:null
+2:I[95414,["/stoltzfus-tile-website/_next/static/chunks/87767a3c50eb2a93.js","/stoltzfus-tile-website/_next/static/chunks/1080f03051255104.js"],"Hero"]
+3:I[95414,["/stoltzfus-tile-website/_next/static/chunks/87767a3c50eb2a93.js","/stoltzfus-tile-website/_next/static/chunks/1080f03051255104.js"],"Gallery"]
+4:I[95414,["/stoltzfus-tile-website/_next/static/chunks/87767a3c50eb2a93.js","/stoltzfus-tile-website/_next/static/chunks/1080f03051255104.js"],"Reveal"]
+5:I[22016,["/stoltzfus-tile-website/_next/static/chunks/87767a3c50eb2a93.js","/stoltzfus-tile-website/_next/static/chunks/1080f03051255104.js"],""]
+6:I[62377,["/stoltzfus-tile-website/_next/static/chunks/87767a3c50eb2a93.js","/stoltzfus-tile-website/_next/static/chunks/1080f03051255104.js"],"default"]
+7:I[97367,["/stoltzfus-tile-website/_next/static/chunks/ff1a16fafef87110.js","/stoltzfus-tile-website/_next/static/chunks/d2be314c3ece3fbe.js"],"OutletBoundary"]
+8:"$Sreact.suspense"
+0:{"buildId":"IZDYLvUrZi-wtj-pI22mu","rsc":["$","$1","c",{"children":[[["$","$L2",null,{}],["$","$L3",null,{}],["$","$L4",null,{}],["$","section",null,{"id":"services","className":"wrap block reveal","children":[["$","small",null,{"children":"Installation services"}],["$","h2",null,{"children":"Tile by space"}],[["$","$L5","bathrooms",{"className":"row","href":"/services/bathrooms/","children":["Shower surrounds",["$","span",null,{"aria-hidden":"true","children":"↗"}]]}],["$","$L5","kitchens",{"className":"row","href":"/services/kitchens/","children":["Kitchen backsplashes",["$","span",null,{"aria-hidden":"true","children":"↗"}]]}],["$","$L5","floors",{"className":"row","href":"/services/floors/","children":["Tile flooring",["$","span",null,{"aria-hidden":"true","children":"↗"}]]}],["$","$L5","custom",{"className":"row","href":"/services/custom/","children":["Custom tilework",["$","span",null,{"aria-hidden":"true","children":"↗"}]]}],["$","$L5","commercial",{"className":"row","href":"/services/commercial/","children":["Commercial tile",["$","span",null,{"aria-hidden":"true","children":"↗"}]]}]]]}],["$","$L6",null,{}]],[["$","script","script-0",{"src":"/stoltzfus-tile-website/_next/static/chunks/1080f03051255104.js","async":true}]],["$","$L7",null,{"children":["$","$8",null,{"name":"Next.MetadataOutlet","children":"$@9"}]}]]}],"loading":null,"isPartial":false}
+9:null

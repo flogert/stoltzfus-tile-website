@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://flogert.github.io/stoltzfus-tile-website/sitemap.xml
