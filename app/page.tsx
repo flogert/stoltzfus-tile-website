@@ -24,6 +24,7 @@ export default function Home() {
   const [filter, setFilter] = useState("All");
   const [current, setCurrent] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
+  const touch = useRef<{x:number; y:number} | null>(null);
   const visible = work.filter(item => filter === "All" || item[1] === filter);
   const selected = work[current];
   const hero = work[featured];
@@ -34,8 +35,8 @@ export default function Home() {
   }
 
   function controls(index: number, change: (i: number) => void) {
-    return <div className="flex items-center gap-3">
-      <span className="mr-2 text-sm tracking-widest tabular-nums" aria-live="polite">0{index + 1} / 0{work.length}</span>
+    return <div className="flex items-center gap-2">
+      <span className="mr-1 text-sm tracking-widest tabular-nums" aria-live="polite">0{index + 1} / 0{work.length}</span>
       {[-1, 1].map(step => <button key={step} className={circle}
         aria-label={step < 0 ? "Previous project" : "Next project"}
         onClick={() => change((index + step + work.length) % work.length)}>
@@ -71,47 +72,64 @@ export default function Home() {
           <a href="#gallery" className="inline-flex items-center gap-8 bg-[#faf9f5] px-6 py-4 font-medium text-[#163933] hover:bg-[#efddbe]">Explore projects <span>↓</span></a>
         </div>
         <div className={wrap + " absolute inset-x-0 bottom-6 flex items-center justify-between gap-2 border-t border-white/40 pt-5"}>
-          <button onClick={() => open(featured)} className="cursor-pointer text-left text-sm hover:underline md:text-lg">{hero[2]} ↗</button>
+          <button aria-haspopup="dialog" onClick={() => open(featured)} className="cursor-pointer text-left text-sm hover:underline md:text-lg">{hero[2]} ↗</button>
           {controls(featured, setFeatured)}
         </div>
       </section>
 
-      <section id="gallery" className={wrap + " py-16 md:py-24"}>
+      <section id="gallery" aria-labelledby="gallery-title" className={wrap + " py-16 md:py-24"}>
         <div className="mb-9 flex flex-wrap items-end justify-between gap-6">
-          <h2 className={heading}>Project gallery</h2>
-          <div className="flex flex-wrap gap-x-5 gap-y-2" role="group" aria-label="Filter projects">
+          <h2 id="gallery-title" className={heading}>Project gallery</h2>
+          <div className="grid w-full grid-cols-3 gap-2 sm:flex sm:w-auto sm:flex-wrap" role="group" aria-label="Filter projects">
             {["All", ...work.map(item => item[1])].map(name =>
-              <button key={name} aria-pressed={filter === name} onClick={() => setFilter(name)}
+              <button key={name} aria-controls="projects" aria-pressed={filter === name} onClick={() => setFilter(name)}
                 className="cursor-pointer border-b-2 border-transparent py-2 text-sm hover:border-stone-400 aria-pressed:border-[#163933] aria-pressed:font-semibold">{name}</button>)}
           </div>
         </div>
-        <div className="grid gap-x-6 gap-y-10 md:grid-cols-6">
+        <p className="sr-only" role="status" aria-atomic="true">{filter}: {visible.length} {visible.length === 1 ? "project" : "projects"}</p>
+        <div id="projects" key={filter} className="grid gap-x-6 gap-y-7 md:grid-cols-6">
           {visible.map((item,i) => <button key={item[0]} onClick={() => open(work.indexOf(item))}
-            className={"group cursor-pointer text-left " + (i < 2 ? "md:col-span-3" : "md:col-span-2")}>
+            aria-haspopup="dialog" aria-label={item[2] + ", view project"}
+            style={{animationDelay: i * 65 + "ms"}}
+            className={"project-card cursor-pointer text-left " + (visible.length === 1 ? "md:col-span-4" : i < 2 ? "md:col-span-3" : "md:col-span-2")}>
             <span className="relative block aspect-[4/3] overflow-hidden bg-stone-200">
-              <Image src={"/" + item[0] + ".jpg"} alt={item[2]} fill sizes="(max-width:768px) 90vw, 45vw"
-                className="object-cover motion-safe:transition-transform motion-safe:duration-700 group-hover:scale-105"/>
+              <Image src={"/" + item[0] + ".jpg"} alt="" fill sizes="(max-width:768px) 90vw, 45vw"
+                className="object-cover"/>
             </span>
-            <span className="mt-4 flex justify-between font-serif text-2xl">{item[2]} <span aria-hidden="true">↗</span></span>
+            <span className="mt-4 flex justify-between font-serif text-2xl">{item[2]} <span className="expand" aria-hidden="true">↗</span></span>
           </button>)}
         </div>
       </section>
 
-      <dialog ref={dialog} aria-label="Project viewer" className="fixed inset-0 m-auto w-[95vw] max-w-6xl bg-[#112824] text-white backdrop:bg-black/85"
+      <dialog ref={dialog} aria-labelledby="project-title" aria-describedby="project-description" className="fixed inset-0 m-auto w-[96vw] max-h-[94dvh] overflow-y-auto overscroll-contain max-w-6xl bg-[#112824] text-white backdrop:bg-black/85"
         onKeyDown={e => {
           if (e.key === "ArrowLeft") setCurrent((current + work.length - 1) % work.length);
           if (e.key === "ArrowRight") setCurrent((current + 1) % work.length);
         }}>
-        <div className="flex items-center justify-between p-4">{controls(current,setCurrent)}
+        <div className="flex items-center justify-between sticky top-0 z-10 bg-[#112824] p-2 sm:p-4">{controls(current,setCurrent)}
           <button className={circle} aria-label="Close viewer" onClick={() => dialog.current?.close()}>×</button>
         </div>
-        <div className="relative h-[56svh] bg-black/20">
-          <Image src={"/" + selected[0] + ".jpg"} alt={selected[2]} fill sizes="95vw" className="object-contain"/>
+        <div className="relative h-[min(56svh,72vw)] overflow-hidden bg-black/20"
+          onTouchStart={e => {
+            const finger = e.touches[0];
+            touch.current = e.touches.length === 1 ? {x:finger.clientX, y:finger.clientY} : null;
+          }}
+          onTouchCancel={() => { touch.current = null; }}
+          onTouchEnd={e => {
+            const start = touch.current;
+            touch.current = null;
+            if (!start || e.changedTouches.length !== 1) return;
+            const dx = e.changedTouches[0].clientX - start.x;
+            const dy = e.changedTouches[0].clientY - start.y;
+            if (Math.abs(dx) > Math.max(45, 2 * Math.abs(dy)))
+              setCurrent((current + (dx < 0 ? 1 : -1) + work.length) % work.length);
+          }}>
+          <Image key={selected[0]} src={"/" + selected[0] + ".jpg"} alt={selected[2]} fill sizes="95vw" className="object-contain"/>
         </div>
-        <div className="p-6" aria-live="polite">
-          <h3 className="font-serif text-3xl">{selected[2]}</h3>
-          <p className="my-3 max-w-3xl">{selected[4]}</p>
-          <a href="#contact" className="underline" onClick={() => dialog.current?.close()}>Discuss a similar project ↗</a>
+        <div className="p-4 sm:p-6">
+          <h3 id="project-title" aria-live="polite" aria-atomic="true" className="font-serif text-2xl sm:text-3xl">{selected[2]}</h3>
+          <p id="project-description" className="my-3 max-w-3xl">{selected[4]}</p>
+          <a href="#contact" className="inline-flex min-h-11 items-center underline" onClick={() => dialog.current?.close()}>Discuss a similar project ↗</a>
         </div>
       </dialog>
 
