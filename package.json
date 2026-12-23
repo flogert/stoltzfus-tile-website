@@ -1,16 +1,18 @@
 {
-  "name": "stoltzfus-tiles-website",
+  "name": "lanco-tile-and-stone",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "start": "npx --yes serve out",
+    "lint": "eslint",
+    "prebuild": "node scripts/prepare.mjs",
+    "predev": "node scripts/prepare.mjs",
+    "test": "node scripts/check.mjs"
   },
   "dependencies": {
     "@fontsource-variable/outfit": "^5.3.1",
-    "framer-motion": "^12.34.0",
     "next": "16.1.6",
     "react": "19.2.3",
     "react-dom": "19.2.3"
@@ -20,8 +22,11 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "axe-core": "4.11.1",
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
+    "playwright": "1.66.1",
+    "sharp": "0.34.5",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

@@ -1,0 +1,61 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {readFile} from 'node:fs/promises';
+import path from 'node:path';
+const base=process.env.NEXT_PUBLIC_BASE_PATH||'';
+const root=path.resolve('out');
+const server=createServer(async(req,res)=>{
+ try{
+ const url=new URL(req.url,'http://localhost').pathname;
+ assert(url.startsWith(base+'/'));
+ const file=path.resolve(root,url.slice(base.length+1)+(url.endsWith('/')?'index.html':''));
+ assert(file.startsWith(root+path.sep));
+ const type={js:'text/javascript',html:'text/html',css:'text/css',avif:'image/avif',webp:'image/webp',png:'image/png',woff2:'font/woff2',txt:'text/plain'}[file.split('.').pop()];
+ const body=await readFile(file);res.setHeader('Content-Type',type||'application/octet-stream');res.end(body);
+ }catch{res.writeHead(404).end()}
+});
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+const browser=await chromium.launch({executablePath:process.env.CHROME_BIN});
+try{
+for(const width of [320,390,430,768,1440]){
+ const page=await browser.newPage({viewport:{width,height:812},isMobile:width<720,hasTouch:true,reducedMotion:width===320?'reduce':'no-preference'});
+ page.setDefaultTimeout(6000);
+ const errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ page.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
+ await page.goto('http://127.0.0.1:'+server.address().port+base+'/',{waitUntil:'networkidle'});
+ const button=name=>page.getByRole('button',{name,exact:true});
+ const scan=async selector=>{
+ await page.addScriptTag({path:'node_modules/axe-core/axe.min.js'});
+ const violations=await page.evaluate(async s=>(await window.axe.run(s)).violations.map(v=>[v.id,v.nodes[0].target]),selector);
+ console.log(width,selector,violations);assert.deepEqual(violations,[]);
+ };
+ if(process.env.QA_SCREEN)await page.screenshot({path:"/tmp/view"+width+".jpg"});
+ if(width===390)await scan('body');
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await button('Next featured project').tap();
+ await page.waitForSelector('.scene img[alt*="skylight"]');
+ await button('Kitchens').tap();
+ await page.waitForSelector('#projects article:only-child');
+ await button('Bathrooms').tap();
+ await page.waitForSelector('#projects article:nth-child(2)');
+ const animation=await page.locator('.project-card').first().evaluate(el=>getComputedStyle(el).animationName);
+ assert.equal(animation,width===320?'none':'rise');
+ const first=button('Enlarge Wood & slate tones');
+ await first.tap();await page.waitForSelector('dialog[open]');
+ if(width===390)await scan('dialog');
+ const cd=await page.context().newCDPSession(page);
+ const r=await page.locator('dialog img').boundingBox();
+ for(const dir of [1,-1]){
+ for(let i=0;i<=6;i++)await cd.send('Input.dispatchTouchEvent',{type:i===0?'touchStart':i===6?'touchEnd':'touchMove',touchPoints:i===6?[]:[{x:r.x+r.width*(.5+dir*(.3-i*.12)),y:r.y+r.height/2}]});
+ await page.waitForSelector('dialog img[alt*="'+(dir===1?'shelves':'Two shower')+'"]');
+ }
+ await page.keyboard.press('ArrowLeft');await page.waitForSelector('dialog img[alt*="skylight"]');
+ await page.keyboard.press('Escape');assert(await first.evaluate(el=>el===document.activeElement));
+ await button('All').tap();await page.waitForSelector('#projects article:nth-child(6)');
+ await page.locator('#projects h3 a').first().click();await page.waitForSelector('.detail h1');
+ await page.getByText('Plan a similar project').click();await page.waitForFunction(()=>document.querySelector('input[name=Project]')?.value==='Wood & slate tones');
+ assert.deepEqual(errors,[]);console.log(width,'passed');await page.close();
+}
+}finally{await browser.close();server.close()}
