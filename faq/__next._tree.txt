@@ -1,0 +1,3 @@
+:HL["/stoltzfus-tile-website/_next/static/chunks/e6e7f68d0b36163c.css","style"]
+:HC["/",""]
+0:{"buildId":"hj86oxX-HKkpTqGzWJw7K","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"faq","paramType":null,"paramKey":"faq","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":false}},"isRootLayout":true},"staleTime":300}
