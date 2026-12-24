@@ -159,46 +159,50 @@ dialog a{display:inline-block;padding:12px}
   background-repeat:no-repeat;animation:set-tile .30s cubic-bezier(.2,.7,.25,1) both}
 }
 
-/* Quiet placement and a staggered, grout-spaced portfolio. */
+
+/* Tile placement settles without a bounce. */
 @keyframes set-tile{
  from{opacity:0;transform:translate(var(--tile-x),var(--tile-y))}
  to{opacity:1;transform:translate(0,0)}
 }
 @keyframes unveil{
- from{opacity:0;transform:translateY(12px);clip-path:inset(0 0 8% 0)}
- to{opacity:1;transform:none;clip-path:inset(0)}
+ from{opacity:0;transform:translateY(8px)}
+ to{opacity:1;transform:none}
 }
-#gallery{position:relative;isolation:isolate}
-#gallery::before{
- content:"";position:absolute;z-index:-1;inset:0 -4vw;pointer-events:none;opacity:.22;
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23bda384' stroke-width='1'%3E%3Cpath d='M36 1L71 36 36 71 1 36Z M36 12L60 36 36 60 12 36Z'/%3E%3Cpath d='M36 12L48 24 24 48 12 36Z'/%3E%3C/g%3E%3C/svg%3E");
- mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent)
+.tile-scene > picture{animation:none}
+
+/* The central diamond of the LANCO mark, built from nine photo tiles. */
+.mosaic-frame{
+ position:relative;aspect-ratio:1;width:min(100%,780px);margin:20px auto 0;
 }
-#projects{align-items:start;gap:clamp(18px,2.6vw,40px);padding-bottom:30px}
-#projects .thumb{border:1px solid var(--edge);background:var(--sand);margin-bottom:12px}
-#projects h3{margin:0;font-size:clamp(20px,2.1vw,34px)}
-#projects h3 a{display:inline-flex;align-items:baseline;gap:8px}
-#projects h3 span{font-size:.7em}
-#projects .thumb span{border-radius:2px;background:var(--paper);color:var(--ink);box-shadow:none}
-@media(min-width:721px){
- #projects .project-card:nth-child(3n+2){position:relative;top:clamp(20px,3.8vw,58px)}
- #projects{padding-bottom:clamp(30px,4vw,65px)}
+#projects{
+ position:absolute;top:50%;left:50%;width:70.7107%;aspect-ratio:1;
+ margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ grid-template-rows:repeat(3,minmax(0,1fr));gap:clamp(3px, .65vw, 9px);
+ transform:translate(-50%,-50%) rotate(45deg);
 }
-@media(max-width:720px){
- #projects{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px;padding-bottom:20px}
- #projects .project-card:nth-child(even){position:relative;top:20px}
- #projects .thumb{aspect-ratio:3/4}
- #projects .thumb span{right:8px;bottom:8px;width:30px;line-height:30px;font-size:19px}
- #projects h3{font-size:clamp(18px,4.7vw,26px);overflow-wrap:anywhere}
+#projects .project-card{min-width:0;min-height:0;overflow:hidden}
+#projects .thumb{
+ position:relative;width:100%;height:100%;min-width:0;min-height:0;
+ margin:0;padding:0;aspect-ratio:auto;overflow:hidden;background:transparent;border:0;
 }
+#projects .thumb picture{
+ position:absolute;inset:0;transform:rotate(-45deg) scale(1.415);
+}
+#projects .thumb img{width:100%;height:100%;object-fit:cover;transform:none}
+#projects .thumb span{
+ position:absolute;top:50%;left:50%;right:auto;bottom:auto;width:auto;height:auto;
+ line-height:1;font-size:clamp(18px,3vw,36px);background:transparent;color:white;
+ text-shadow:0 1px 4px #0009;border-radius:0;opacity:0;
+ transform:translate(-50%,-50%) rotate(-45deg);pointer-events:none;
+}
+#projects .thumb:is(:hover,:focus-visible) span{opacity:1}
+#projects .thumb:focus-visible{outline-offset:-4px;z-index:1}
+.gallery-links{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;margin-top:18px}
+.gallery-links a{display:inline-flex;align-items:center;gap:6px;min-height:44px;text-decoration:underline}
 @media(prefers-reduced-motion:no-preference){
  .tile-piece{animation-duration:.65s;animation-timing-function:cubic-bezier(.22,.65,.3,1)}
- .project-card.seen{animation:unveil 1s cubic-bezier(.22,.65,.3,1) backwards}
- #projects .project-card{animation-delay:var(--card-delay,0ms)}
- #projects .thumb img{transition:transform .8s cubic-bezier(.22,.65,.3,1)}
- #projects .thumb:is(:hover,:focus-visible) img{transform:scale(1.025)}
- #projects .thumb:is(:hover,:focus-visible) span{transform:none;background:var(--paper);color:var(--ink)}
+ #projects .project-card.seen{animation:unveil 1s cubic-bezier(.22,.65,.3,1) backwards;animation-delay:var(--card-delay,0ms)}
+ #projects .project-card:focus-within{animation:none}
+ #projects .thumb span{transition:opacity .35s ease}
 }
-
-/* Keep the assembled image steady after placement. */
-.tile-scene > picture{animation:none}
