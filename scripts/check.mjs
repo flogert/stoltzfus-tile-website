@@ -24,6 +24,10 @@ for(const width of [320,390,430,768,1440]){
  const errors=[];
  page.on('pageerror',e=>errors.push(e.message));
  page.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
+ await page.addInitScript(()=>{
+  window.tileEvents=0;
+  document.addEventListener("animationend",e=>{if(e.animationName==="set-tile")window.tileEvents++});
+ });
  await page.goto('http://127.0.0.1:'+server.address().port+base+'/',{waitUntil:'networkidle'});
  const button=name=>page.getByRole('button',{name,exact:true});
  const scan=async selector=>{
@@ -34,6 +38,13 @@ for(const width of [320,390,430,768,1440]){
  if(process.env.QA_SCREEN)await page.screenshot({path:"/tmp/view"+width+".jpg"});
  if(width===390)await scan('body');
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ if(width!==320){
+  await page.waitForFunction(()=>window.tileEvents>=20);
+  assert.equal(await page.locator('.tile-scene').getAttribute('data-laying'),'false');
+ }else{
+  assert.equal(await page.evaluate(()=>window.tileEvents),0);
+  assert(await page.locator('.tile-scene picture img').isVisible());
+ }
  await button('Next featured project').tap();
  await page.waitForSelector('.scene img[alt*="skylight"]');
  await page.locator('#gallery').scrollIntoViewIfNeeded();
