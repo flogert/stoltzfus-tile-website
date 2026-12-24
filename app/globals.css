@@ -143,3 +143,18 @@ dialog a{display:inline-block;padding:12px}
 
 @keyframes lift{from{transform:translateY(12px)}to{transform:none}}
 @media(prefers-reduced-motion:no-preference){dialog[open]{animation:lift .28s ease-out}}
+
+/* Set the photograph in a quick, alternating course of tiles. */
+.tile-scene{position:absolute;inset:0;overflow:hidden}
+.tile-layers{display:none}
+@keyframes set-tile{
+ from{opacity:0;transform:translate(var(--tile-x),var(--tile-y)) scale(.985)}
+ 65%{opacity:1;transform:translate(0,-2px) scale(1)}
+ to{opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .tile-scene[data-laying=true]>picture{opacity:0}
+ .tile-layers{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none}
+ .tile-piece{position:absolute;inset:0;background-position:center;background-size:cover;
+  background-repeat:no-repeat;animation:set-tile .30s cubic-bezier(.2,.7,.25,1) both}
+}
