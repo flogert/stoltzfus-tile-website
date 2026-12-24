@@ -1,4 +1,4 @@
-:HL["/stoltzfus-tile-website/_next/static/chunks/5413f2d97aa87cdf.css","style"]
+:HL["/stoltzfus-tile-website/_next/static/chunks/751c23e85b53c73a.css","style"]
 :HC["/",""]
 :HL["/stoltzfus-tile-website/media/rain-960.avif","image",{"type":"image/avif","fetchPriority":"high","imageSrcSet":"/stoltzfus-tile-website/media/rain-480.avif 480w, /stoltzfus-tile-website/media/rain-960.avif 960w, /stoltzfus-tile-website/media/rain-1600.avif 1600w","imageSizes":"(max-width: 720px) 100vw, 57vw"}]
-0:{"buildId":"IZDYLvUrZi-wtj-pI22mu","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":true},"staleTime":300}
+0:{"buildId":"1pyXjq2p8xV2fS4-rrdOj","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":true},"staleTime":300}
