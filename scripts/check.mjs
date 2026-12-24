@@ -79,7 +79,7 @@ for(const width of [320,390,430,768,1440]){
  }
  console.log('Verified photos',Array.from(viewed));assert.equal(viewed.size,9);
  }
- await page.locator('#projects h3 a').first().click();await page.waitForSelector('.detail h1');
+ await page.locator('.gallery-links a').first().click();await page.waitForSelector('.detail h1');
  await page.getByText('Plan a similar project').click();await page.waitForFunction(()=>document.querySelector('input[name=Project]')?.value==='Wood & slate tones');
  assert.deepEqual(errors,[]);console.log(width,'passed');await page.close();
 }
