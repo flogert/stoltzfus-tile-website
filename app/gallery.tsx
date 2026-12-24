@@ -7,7 +7,7 @@ import Photo from "./photo";
 // Each piece uses the same full-scene image and a different crop.
 const pieces=Array.from({length:20},(_,i)=>{
  const row=Math.floor(i/5),col=i%5;
- return {row,col,delay:(row*5+(row%2===0?col:4-col))*22};
+ return {row,col,delay:(row*5+(row%2===0?col:4-col))*46};
 });
 function TileScene({id}:{id:string}){
  const [loaded,setLoaded]=useState(false);
@@ -24,8 +24,8 @@ function TileScene({id}:{id:string}){
    {pieces.map(({row,col,delay},i)=><span key={i} className="tile-piece"
     style={{backgroundImage:`url(${process.env.NEXT_PUBLIC_BASE_PATH||""}/media/${id}-960.webp)`,
      clipPath:`inset(${row*25}% ${(4-col)*20}% ${(3-row)*25}% ${col*20}%)`,
-     animationDelay:delay+"ms","--tile-x":(col%2===0?"-10px":"10px"),
-     "--tile-y":"12px"} as React.CSSProperties}
+     animationDelay:delay+"ms","--tile-x":(col%2===0?"-6px":"6px"),
+     "--tile-y":"8px"} as React.CSSProperties}
     onAnimationEnd={()=>{if(i===15)setFinished(true)}}/>)}
   </div>}
  </div>;
@@ -59,7 +59,7 @@ export function Gallery(){
  return <section className="wrap block" id="gallery" aria-labelledby="gallery-heading">
  <small>LANCO Tile and Stone</small><h2 id="gallery-heading">Project gallery</h2>
  <div className="grid" id="projects">{slides.map(({id,p,title},i)=>
- <article key={id} className="project-card" style={{animationDelay:i*95+"ms"}}>
+ <article key={id} className="project-card" style={{"--card-delay":Math.min(i%3,2)*110+"ms"} as React.CSSProperties}>
  <button className="thumb" aria-label={"Enlarge "+title} aria-haspopup="dialog" onClick={()=>launch(i)}><Photo id={id} decorative/><span aria-hidden="true">＋</span></button>
  <h3><Link href={"/projects/"+p.slug+"/"}>{title} <span aria-hidden="true">↗</span></Link></h3></article>)}</div>
  <dialog ref={dialog} aria-labelledby="project-title" onClose={()=>show(false)} onKeyDown={e=>{
