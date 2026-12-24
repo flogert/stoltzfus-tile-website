@@ -4,12 +4,39 @@ import Link from "next/link";
 import {projects,photos,detailTitles} from "./data";
 import Photo from "./photo";
 
+// Each piece uses the same full-scene image and a different crop.
+const pieces=Array.from({length:20},(_,i)=>{
+ const row=Math.floor(i/5),col=i%5;
+ return {row,col,delay:(row*5+(row%2===0?col:4-col))*22};
+});
+function TileScene({id}:{id:string}){
+ const [loaded,setLoaded]=useState(false);
+ const [finished,setFinished]=useState(false);
+ const scene=useRef<HTMLDivElement>(null);
+ useEffect(()=>{
+  const img=scene.current?.querySelector("img");
+  if(img)img.decode().then(()=>setLoaded(true)).catch(()=>{});
+ },[]);
+ return <div ref={scene} className="tile-scene" data-laying={loaded&&!finished?"true":"false"}
+  onLoadCapture={e=>{if(e.target instanceof HTMLImageElement)setLoaded(true)}}>
+  <Photo id={id} hero/>
+  {loaded&&!finished&&<div className="tile-layers" aria-hidden="true">
+   {pieces.map(({row,col,delay},i)=><span key={i} className="tile-piece"
+    style={{backgroundImage:`url(${process.env.NEXT_PUBLIC_BASE_PATH||""}/media/${id}-960.webp)`,
+     clipPath:`inset(${row*25}% ${(4-col)*20}% ${(3-row)*25}% ${col*20}%)`,
+     animationDelay:delay+"ms","--tile-x":(col%2===0?"-10px":"10px"),
+     "--tile-y":"12px"} as React.CSSProperties}
+    onAnimationEnd={()=>{if(i===15)setFinished(true)}}/>)}
+  </div>}
+ </div>;
+}
+
 export function Hero(){
  const [index,set]=useState(0);
  const project=projects[index];
  return <section aria-label="Featured projects" className="hero">
   <div className="intro"><small>Lancaster County, PA</small><h1>Custom tile<br/> &amp; <em>stone.</em></h1><p>Explore shower details, kitchen backsplashes and tile floors for your home.</p><a href="#gallery" className="button">Explore the gallery</a></div>
-  <div className="scene"><Photo key={index} id={project.images[0]} hero/>
+  <div className="scene"><TileScene key={project.slug} id={project.images[0]}/>
    <div className="caption"><Link aria-live="polite" href={"/projects/"+project.slug+"/"}>{project.title}</Link>
     <button aria-label="Previous featured project" onClick={()=>set((index+projects.length-1)%projects.length)}>←</button><button aria-label="Next featured project" onClick={()=>set((index+1)%projects.length)}>→</button>
    </div>
