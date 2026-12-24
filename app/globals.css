@@ -158,3 +158,7 @@ dialog a{display:inline-block;padding:12px}
  .tile-piece{position:absolute;inset:0;background-position:center;background-size:cover;
   background-repeat:no-repeat;animation:set-tile .30s cubic-bezier(.2,.7,.25,1) both}
 }
+
+@media(prefers-reduced-motion:no-preference){
+ .tile-scene[data-laying=true]>picture{animation:none;opacity:0}
+}
