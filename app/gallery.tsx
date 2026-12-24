@@ -58,10 +58,11 @@ export function Gallery(){
  }
  return <section className="wrap block" id="gallery" aria-labelledby="gallery-heading">
  <small>LANCO Tile and Stone</small><h2 id="gallery-heading">Project gallery</h2>
- <div className="grid" id="projects">{slides.map(({id,p,title},i)=>
+ <div className="mosaic-frame"><div className="grid" id="projects">{slides.map(({id,title},i)=>
  <article key={id} className="project-card" style={{"--card-delay":Math.min(i%3,2)*110+"ms"} as React.CSSProperties}>
  <button className="thumb" aria-label={"Enlarge "+title} aria-haspopup="dialog" onClick={()=>launch(i)}><Photo id={id} decorative/><span aria-hidden="true">＋</span></button>
- <h3><Link href={"/projects/"+p.slug+"/"}>{title} <span aria-hidden="true">↗</span></Link></h3></article>)}</div>
+ </article>)}</div></div>
+ <nav className="gallery-links" aria-label="Project details">{projects.map(p=><Link key={p.slug} href={"/projects/"+p.slug+"/"}>{p.title} <span aria-hidden="true">↗</span></Link>)}</nav>
  <dialog ref={dialog} aria-labelledby="project-title" onClose={()=>show(false)} onKeyDown={e=>{
  if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1);
  }}>
