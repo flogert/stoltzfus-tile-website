@@ -11,11 +11,6 @@ export const photos: Record<string,string> = {
   rain:"Two shower heads against vertical gray tile beneath a slatted wood ceiling",
   niche:"Stone-look shower wall with two recessed shelves and a strip of narrow tiles",
   skylight:"Glass walk-in shower with marble-look walls, a half wall and a skylight",
-  flooring:"Light large-format flooring flowing through an open kitchen",
-  kitchen:"Pale tile backsplash below gray kitchen cabinets",
-  commercial:"Gray cabinetry and light backsplash in a compact kitchen",
-  custom:"Warm neutral fireplace surround with a wall-mounted screen",
-  showers:"White tiled shower with a dark floor and a wood vanity"
 };
 export const services = [
   ["bathrooms","Bathrooms","Shower surrounds","Plan the waterproofing, drain slope and tile layout together. Mark shelf heights before setting the first row so bottles fit and grout lines meet the niche."],
@@ -28,10 +23,6 @@ export type Project = {slug:string;title:string;service:string;images:string[];t
 export const projects:Project[] = [
   {slug:"wood-and-stone",title:"Wood & slate tones",service:"bathrooms",images:["rain","niche"],text:"Narrow vertical tiles frame the twin shower heads. Warm wood overhead picks up the copper tones in the gray surface.",detail:"Stacked vertical accent tile, large-format side walls and two recessed shelves."},
   {slug:"skylight-shower",title:"The skylight shower",service:"bathrooms",images:["skylight"],text:"Daylight reaches through a frameless glass enclosure to bring out the veining on the shower walls.",detail:"Marble-look wall tile, a contrasting small-format floor and a glass-topped half wall."},
-  {slug:"soft-gray-kitchen",title:"Soft gray kitchen",service:"kitchens",images:["kitchen"],text:"A pale backsplash ties the counters to the upper cabinets.",detail:"Low-contrast backsplash and matching trim.",inspiration:true},
-  {slug:"open-plan-floor",title:"Open-plan flooring",service:"floors",images:["flooring"],text:"A continuous pale floor links the island, dining area and garden doors.",detail:"Large-format tile with narrow joints.",inspiration:true},
-  {slug:"fireplace",title:"A warm hearth",service:"custom",images:["custom"],text:"A quiet surround keeps the fireplace at the center of the room.",detail:"Stone tones and a full-height surround.",inspiration:true},
-  {slug:"compact-kitchen",title:"Compact kitchenette",service:"commercial",images:["commercial"],text:"A compact backsplash idea for a staff kitchen.",detail:"Pale wall finish with contrasting hardware.",inspiration:true}
 ];
 export const faq = [
  ["What should I include in an estimate request?","Include the town, room dimensions and the finish you have in mind. A wide photo and one close-up of any damaged areas help explain the scope."],

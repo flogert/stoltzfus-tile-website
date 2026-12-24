@@ -1,7 +1,7 @@
 "use client";
 import {useState,useRef,useEffect} from "react";
 import Link from "next/link";
-import {projects,services,Project} from "./data";
+import {projects,photos} from "./data";
 import Photo from "./photo";
 
 export function Hero(){
@@ -18,37 +18,33 @@ export function Hero(){
 }
 
 export function Gallery(){
- const [filter,choose]=useState("All");
+ const [direction,turn]=useState(0);
  const [idx,set]=useState(0);
  const [open,show]=useState(false);
  const dialog=useRef<HTMLDialogElement>(null);
  const start=useRef<number[]|null>(null);
- const visible=projects.filter(p=>filter==="All" || services.find(s=>s[0]===p.service)?.[1]===filter);
- const slides=visible.flatMap(p=>p.images.map(id=>({id,p})));
- const {id,p}=slides[idx]||slides[0];
- function step(delta:number){set(i=>(i+delta+slides.length)%slides.length)}
- function launch(project:Project){
-   set(slides.findIndex(x=>x.p===project));show(true);dialog.current?.showModal();
+ const slides=projects.flatMap(p=>p.images.map((id,i)=>({id,p,title:i===0?p.title:"Recessed shelves"})));
+ const {id,p}=slides[idx];
+ function step(delta:number){turn(delta);set(i=>(i+delta+slides.length)%slides.length)}
+ function launch(index:number){
+   turn(0);set(index);show(true);dialog.current?.showModal();
  }
  return <section className="wrap block" id="gallery" aria-labelledby="gallery-heading">
- <small>Our work &amp; design ideas</small><h2 id="gallery-heading">Project gallery</h2>
- <div className="filters" role="group" aria-label="Filter projects">{["All",...services.map(s=>s[1])].map(name=><button key={name} aria-pressed={name===filter} aria-controls="projects" onClick={()=>{choose(name);set(0)}}>{name}</button>)}</div>
- <span role="status" className="sr">{filter}, {visible.length} {visible.length===1?"result":"results"}</span>
- <div className="grid" key={filter} id="projects">{visible.map((project,i)=>
- <article key={project.slug} className="project-card" style={{animationDelay:i*55+"ms"}}>
- <button className="thumb" aria-label={"Enlarge "+project.title} aria-haspopup="dialog" onClick={()=>launch(project)}><Photo id={project.images[0]} decorative/><span aria-hidden="true">＋</span></button>
- <small>{project.inspiration?"Design inspiration":"LANCO project"} · {project.images.length===1?"1 photo":project.images.length+" photos"}</small>
- <h3><Link href={"/projects/"+project.slug+"/"}>{project.title} <span aria-hidden="true">↗</span></Link></h3></article>)}</div>
+ <small>LANCO Tile and Stone</small><h2 id="gallery-heading">Project gallery</h2>
+ <div className="grid" id="projects">{slides.map(({id,p,title},i)=>
+ <article key={id} className="project-card" style={{animationDelay:i*95+"ms"}}>
+ <button className="thumb" aria-label={"Enlarge "+title} aria-haspopup="dialog" onClick={()=>launch(i)}><Photo id={id} decorative/><span aria-hidden="true">＋</span></button>
+ <h3><Link href={"/projects/"+p.slug+"/"}>{title} <span aria-hidden="true">↗</span></Link></h3></article>)}</div>
  <dialog ref={dialog} aria-labelledby="project-title" onClose={()=>show(false)} onKeyDown={e=>{
  if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1);
  }}>
  <div className="tools"><button onClick={()=>dialog.current?.close()} aria-label="Close viewer">×</button>
  {slides.length>1&&<><button aria-label="Previous photo" onClick={()=>step(-1)}>←</button><button aria-label="Next photo" onClick={()=>step(1)}>→</button></>}</div>
- {open&&<div className="full" onTouchStart={e=>{const t=e.touches[0];start.current=e.touches.length===1?[t.clientX,t.clientY]:null}}
+ {open&&<div className="full" data-direction={direction} onTouchStart={e=>{const t=e.touches[0];start.current=e.touches.length===1?[t.clientX,t.clientY]:null}}
  onTouchCancel={()=>{start.current=null}} onTouchEnd={e=>{const a=start.current;start.current=null;if(!a||window.visualViewport && window.visualViewport.scale>1)return;
  const t=e.changedTouches[0],dx=t.clientX-a[0];if(Math.abs(dx)>Math.max(48,Math.abs(t.clientY-a[1])*2))step(dx<0?1:-1)}}>
  <Photo key={id} id={id} large/></div>}
- <div aria-live="polite" aria-atomic="true"><h3 id="project-title">{p.title}</h3><p>{idx+1} of {slides.length} · {p.inspiration?"Design inspiration":"LANCO project"}</p></div>
+ <div aria-live="polite" aria-atomic="true"><h3 id="project-title">{slides[idx].title}</h3><p>{idx+1} of {slides.length} · {photos[id]}</p></div>
  <Link href={"/projects/"+p.slug+"/"} onClick={()=>dialog.current?.close()}>See details</Link>
  </dialog></section>
 }
@@ -63,7 +59,7 @@ export function Reveal(){
  useEffect(()=>{
  if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("seen");observer.unobserve(e.target)}}));
- document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));return ()=>observer.disconnect();
+ document.querySelectorAll(".reveal, .project-card").forEach(el=>observer.observe(el));return ()=>observer.disconnect();
  },[]);
  return null;
 }

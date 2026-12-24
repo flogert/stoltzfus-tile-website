@@ -36,12 +36,11 @@ for(const width of [320,390,430,768,1440]){
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await button('Next featured project').tap();
  await page.waitForSelector('.scene img[alt*="skylight"]');
- await button('Kitchens').tap();
- await page.waitForSelector('#projects article:only-child');
- await button('Bathrooms').tap();
- await page.waitForSelector('#projects article:nth-child(2)');
+ await page.locator('#gallery').scrollIntoViewIfNeeded();
+ assert.equal(await page.locator('#projects article').count(),3);
+ if(width!==320)await page.waitForSelector('.project-card.seen');
  const animation=await page.locator('.project-card').first().evaluate(el=>getComputedStyle(el).animationName);
- assert.equal(animation,width===320?'none':'rise');
+ assert.equal(animation,width===320?'none':'unveil');
  const first=button('Enlarge Wood & slate tones');
  await first.tap();await page.waitForSelector('dialog[open]');
  if(width===390)await scan('dialog');
@@ -55,7 +54,7 @@ for(const width of [320,390,430,768,1440]){
  }
  await page.keyboard.press('ArrowLeft');await page.waitForSelector('dialog img[alt*="skylight"]');
  await page.keyboard.press('Escape');assert(await first.evaluate(el=>el===document.activeElement));
- await button('All').tap();await page.waitForSelector('#projects article:nth-child(6)');
+ await button('Enlarge Recessed shelves').tap();await page.waitForSelector('dialog img[alt*="shelves"]');await button('Close viewer').tap();
  await page.locator('#projects h3 a').first().click();await page.waitForSelector('.detail h1');
  await page.getByText('Plan a similar project').click();await page.waitForFunction(()=>document.querySelector('input[name=Project]')?.value==='Wood & slate tones');
  assert.deepEqual(errors,[]);console.log(width,'passed');await page.close();

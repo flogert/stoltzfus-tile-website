@@ -1,8 +1,9 @@
 import sharp from 'sharp';
 import fs from 'node:fs/promises';
 const dest='public/media';
+await fs.rm(dest,{recursive:true,force:true});
 await fs.mkdir(dest,{recursive:true});
-for(const key of ['rain','niche','skylight','kitchen','flooring','commercial','custom','showers']){
+for(const key of ['rain','niche','skylight']){
  const src='originals/'+key+'.jpg';
  for(const width of [480,960,1600]){
   await sharp(src).rotate().resize({width,withoutEnlargement:true}).webp({quality:width===1600?88:81}).toFile(dest+'/'+key+'-'+width+'.webp');
