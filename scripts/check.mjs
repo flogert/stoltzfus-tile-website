@@ -37,7 +37,7 @@ for(const width of [320,390,430,768,1440]){
  await button('Next featured project').tap();
  await page.waitForSelector('.scene img[alt*="skylight"]');
  await page.locator('#gallery').scrollIntoViewIfNeeded();
- assert.equal(await page.locator('#projects article').count(),3);
+ assert.equal(await page.locator('#projects article').count(),9);
  if(width!==320)await page.waitForSelector('.project-card.seen');
  const animation=await page.locator('.project-card').first().evaluate(el=>getComputedStyle(el).animationName);
  assert.equal(animation,width===320?'none':'unveil');
@@ -52,9 +52,22 @@ for(const width of [320,390,430,768,1440]){
  for(let i=0;i<=6;i++){await new Promise(resolve=>setTimeout(resolve,36));await cd.send('Input.dispatchTouchEvent',{type:i===0?'touchStart':i===6?'touchEnd':'touchMove',touchPoints:i===6?[]:[{x:r.x+r.width*(.5+dir*(.3-i*.12)),y:r.y+r.height/2}]});}
  await page.waitForSelector('dialog img[alt*="'+(dir===1?'shelves':'Two shower')+'"]');
  }
- await page.keyboard.press('ArrowLeft');await page.waitForSelector('dialog img[alt*="skylight"]');
+ await page.keyboard.press('ArrowLeft');await page.waitForSelector('dialog img[alt*="Black-framed"]');
  await page.keyboard.press('Escape');assert(await first.evaluate(el=>el===document.activeElement));
  await button('Enlarge Recessed shelves').tap();await page.waitForSelector('dialog img[alt*="shelves"]');await button('Close viewer').tap();
+ if(width===390){
+ const viewed=new Set();
+ for(const thumb of await page.locator('#projects .thumb').all()){
+   await thumb.scrollIntoViewIfNeeded();
+   const src=await thumb.locator('img').evaluate(async img=>{await img.decode();return img.currentSrc.split('/').pop().split('-')[0]});
+   await thumb.tap();
+   await page.locator('dialog[open] img').waitFor();
+   const large=await page.locator('dialog img').evaluate(async img=>{await img.decode();return img.currentSrc.split('/').pop().split('-')[0]});
+   assert.equal(src,large);viewed.add(src);
+   await button('Close viewer').tap();
+ }
+ console.log('Verified photos',Array.from(viewed));assert.equal(viewed.size,9);
+ }
  await page.locator('#projects h3 a').first().click();await page.waitForSelector('.detail h1');
  await page.getByText('Plan a similar project').click();await page.waitForFunction(()=>document.querySelector('input[name=Project]')?.value==='Wood & slate tones');
  assert.deepEqual(errors,[]);console.log(width,'passed');await page.close();

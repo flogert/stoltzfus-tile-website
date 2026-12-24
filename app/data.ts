@@ -8,6 +8,12 @@ export const contact = {
   reviews: process.env.NEXT_PUBLIC_GOOGLE_REVIEWS_URL
 };
 export const photos: Record<string,string> = {
+  graphite:"Black-framed glass shower with gray wall tile and a dark hexagon bathroom floor",
+  bench:"Marble-look shower bench beneath a herringbone niche and twin rain heads",
+  corner:"Corner view of the shower bench, horizontal grab bar and hexagonal mosaic floor",
+  sprays:"Handheld spray and two overhead fixtures around a herringbone niche",
+  mosaic:"Small hexagonal tiles around the square shower drain, viewed from the entrance",
+  hooks:"Three hooks above a horizontal rail on a veined tile wall",
   rain:"Two shower heads against vertical gray tile beneath a slatted wood ceiling",
   niche:"Stone-look shower wall with two recessed shelves and a strip of narrow tiles",
   skylight:"Glass walk-in shower with marble-look walls, a half wall and a skylight",
@@ -19,10 +25,15 @@ export const services = [
   ["custom","Custom","Custom tilework","For fireplaces and feature walls, start at the focal point. A dry layout shows where the pattern will meet corners and trim."],
   ["commercial","Commercial","Commercial tile","For a busy interior, account for foot traffic, maintenance and the time the area can be closed during installation."]
 ];
+export const detailTitles:Record<string,string> = {
+ niche:"Recessed shelves",corner:"Bench & grab bar",sprays:"Herringbone niche",mosaic:"Hexagon mosaic floor",hooks:"Veined tile detail"
+};
 export type Project = {slug:string;title:string;service:string;images:string[];text:string;detail:string;inspiration?:boolean;before?:string};
 export const projects:Project[] = [
   {slug:"wood-and-stone",title:"Wood & slate tones",service:"bathrooms",images:["rain","niche"],text:"Narrow vertical tiles frame the twin shower heads. Warm wood overhead picks up the copper tones in the gray surface.",detail:"Stacked vertical accent tile, large-format side walls and two recessed shelves."},
   {slug:"skylight-shower",title:"The skylight shower",service:"bathrooms",images:["skylight"],text:"Daylight reaches through a frameless glass enclosure to bring out the veining on the shower walls.",detail:"Marble-look wall tile, a contrasting small-format floor and a glass-topped half wall."},
+  {slug:"marble-and-mosaic",title:"Marble & mosaic",service:"bathrooms",images:["bench","corner","sprays","mosaic","hooks"],text:"A herringbone inset breaks up the horizontal courses of veined tile above the built-in bench.",detail:"The shower pairs twin overhead fixtures with a small hexagonal mosaic floor. Explore the bench, niche, drain and wall details below."},
+  {slug:"graphite-and-glass",title:"Graphite & glass",service:"bathrooms",images:["graphite"],text:"A black frame outlines the glass enclosure and echoes the dark hexagonal floor outside the shower.",detail:"Gray wall tile wraps around the window, with a lighter mosaic underfoot inside the glass."},
 ];
 export const faq = [
  ["What should I include in an estimate request?","Include the town, room dimensions and the finish you have in mind. A wide photo and one close-up of any damaged areas help explain the scope."],

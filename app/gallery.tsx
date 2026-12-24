@@ -1,7 +1,7 @@
 "use client";
 import {useState,useRef,useEffect} from "react";
 import Link from "next/link";
-import {projects,photos} from "./data";
+import {projects,photos,detailTitles} from "./data";
 import Photo from "./photo";
 
 export function Hero(){
@@ -11,7 +11,7 @@ export function Hero(){
   <div className="intro"><small>Lancaster County, PA</small><h1>Custom tile<br/> &amp; <em>stone.</em></h1><p>Explore shower details, kitchen backsplashes and tile floors for your home.</p><a href="#gallery" className="button">Explore the gallery</a></div>
   <div className="scene"><Photo key={index} id={project.images[0]} hero/>
    <div className="caption"><Link aria-live="polite" href={"/projects/"+project.slug+"/"}>{project.title}</Link>
-    <button aria-label="Previous featured project" onClick={()=>set(1-index)}>←</button><button aria-label="Next featured project" onClick={()=>set(1-index)}>→</button>
+    <button aria-label="Previous featured project" onClick={()=>set((index+projects.length-1)%projects.length)}>←</button><button aria-label="Next featured project" onClick={()=>set((index+1)%projects.length)}>→</button>
    </div>
   </div>
  </section>
@@ -23,7 +23,7 @@ export function Gallery(){
  const [open,show]=useState(false);
  const dialog=useRef<HTMLDialogElement>(null);
  const start=useRef<number[]|null>(null);
- const slides=projects.flatMap(p=>p.images.map((id,i)=>({id,p,title:i===0?p.title:"Recessed shelves"})));
+ const slides=projects.flatMap(p=>p.images.map((id,i)=>({id,p,title:i===0?p.title:detailTitles[id] || photos[id]})));
  const {id,p}=slides[idx];
  function step(delta:number){turn(delta);set(i=>(i+delta+slides.length)%slides.length)}
  function launch(index:number){
