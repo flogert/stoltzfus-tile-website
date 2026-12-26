@@ -185,9 +185,9 @@ dialog a{display:inline-block;padding:12px}
 }
 @media(prefers-reduced-motion:no-preference){
  .mosaic-frame:has(.mosaic-piece.seen) :is(.gallery-gold,.diamond-line) path{
-  stroke-dasharray:1 1;animation:trace-gold 1.65s cubic-bezier(.38,0,.2,1) .1s both;
+  stroke-dasharray:none;animation:trace-gold 1.65s cubic-bezier(.38,0,.2,1) .1s backwards;
  }
- @keyframes trace-gold{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+ @keyframes trace-gold{from{stroke-dasharray:1 1;stroke-dashoffset:1}to{stroke-dasharray:1 1;stroke-dashoffset:0}}
 
 }
 #projects{
