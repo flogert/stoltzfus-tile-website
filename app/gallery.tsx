@@ -60,7 +60,12 @@ export function Gallery(){
  return <section className="wrap block" id="gallery" aria-labelledby="gallery-heading">
  <small>LANCO Tile and Stone</small><h2 id="gallery-heading">Project gallery</h2>
  <button className="fade-control" onClick={()=>pause(!paused)}>{paused?"Resume":"Pause"} photo rotation</button>
- <div className="mosaic-frame" data-paused={paused||open}><div className="grid" id="projects">
+ <div className="mosaic-frame" data-paused={paused||open}>
+ <svg className="gallery-gold" viewBox="0 0 340 228" aria-hidden="true" focusable="false" fill="none">
+  <path pathLength="1" d="M139 31 L113 5 4 114 113 223 139 197"/>
+  <path pathLength="1" d="M201 31 L227 5 336 114 227 223 201 197"/>
+ </svg>
+ <div className="grid" id="projects">
  {[["rain"],["niche","skylight"],["bench","corner"],["sprays","mosaic"],["graphite","hooks"]].map(([id,alternate],group)=>{
   const other=slides.findIndex(slide=>slide.id===alternate);
   const i=slides.findIndex(slide=>slide.id===id);
