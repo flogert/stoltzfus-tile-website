@@ -228,3 +228,31 @@ dialog a{display:inline-block;padding:12px}
  .mosaic-frame[data-paused=true] #projects picture:nth-child(2){animation-play-state:paused}
 }
 @media(prefers-reduced-motion:reduce){.fade-control{display:none}}
+
+/* Shallow tile edges, with light falling from above the rotated grid. */
+#projects .mosaic-piece{
+ box-shadow:1px 1px 0 #887564,2px 2px 4px #36231130,5px 5px 14px #36231116;
+}
+#projects .thumb::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ box-shadow:inset 1px 1px 0 #ffffff80,inset -1px -1px 0 #32211540;
+ background:linear-gradient(135deg,#fff2,transparent 30%,transparent 78%,#2815080d);
+}
+@media(prefers-reduced-motion:no-preference){
+ #projects .mosaic-piece{
+  transition:transform .45s cubic-bezier(.2,.7,.25,1),box-shadow .45s ease;
+ }
+ #projects .mosaic-piece:has(:focus-visible){
+  z-index:2;transform:perspective(950px) translateZ(12px);
+ }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ #projects .mosaic-piece:hover{
+  z-index:2;
+  transform:perspective(950px) translateZ(16px) rotateX(2deg) rotateY(-2deg);
+  box-shadow:2px 2px 0 #887564,5px 5px 10px #36231138,11px 11px 22px #36231121;
+ }
+}
+@media(pointer:coarse) and (prefers-reduced-motion:no-preference){
+ #projects .mosaic-piece:active{transform:scale(.985);transition-duration:.1s}
+}
