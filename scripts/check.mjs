@@ -49,8 +49,8 @@ for(const width of [320,390,430,768,1440]){
  await page.waitForSelector('.scene img[alt*="skylight"]');
  await page.locator('#gallery').scrollIntoViewIfNeeded();
  assert.equal(await page.locator('#projects article').count(),9);
- if(width!==320)await page.waitForSelector('.project-card.seen');
- const animation=await page.locator('.project-card').first().evaluate(el=>getComputedStyle(el).animationName);
+ if(width!==320)await page.waitForSelector('.mosaic-piece.seen');
+ const animation=await page.locator('.mosaic-piece').first().evaluate(el=>getComputedStyle(el).animationName);
  assert.equal(animation,width===320?'none':'unveil');
  const first=button('Enlarge Wood & slate tones');
  await first.tap();await page.waitForSelector('dialog[open]');
