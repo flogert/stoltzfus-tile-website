@@ -58,10 +58,18 @@ export function Gallery(){
  }
  return <section className="wrap block" id="gallery" aria-labelledby="gallery-heading">
  <small>LANCO Tile and Stone</small><h2 id="gallery-heading">Project gallery</h2>
- <div className="mosaic-frame"><div className="grid" id="projects">{slides.map(({id,title},i)=>
- <article key={id} className="project-card" style={{"--card-delay":Math.min(i%3,2)*110+"ms"} as React.CSSProperties}>
- <button className="thumb" aria-label={"Enlarge "+title} aria-haspopup="dialog" onClick={()=>launch(i)}><Photo id={id} decorative/><span aria-hidden="true">＋</span></button>
- </article>)}</div></div>
+ <div className="mosaic-frame"><div className="grid" id="projects">
+ {[[0],[1,2],[3,4],[5,6],[7,8]].map((indices,group)=>
+ <div key={group} className={"mosaic-piece mosaic-group-"+group}
+  style={{"--card-delay":group*110+"ms"} as React.CSSProperties}>
+ {indices.filter(i=>i<slides.length).map(i=>{
+  const {id,title}=slides[i];
+  return <article key={id} className="project-card">
+   <button className="thumb" aria-label={"Enlarge "+title} aria-haspopup="dialog" onClick={()=>launch(i)}><Photo id={id} decorative/><span aria-hidden="true">＋</span></button>
+  </article>
+ })}
+ </div>)}
+ </div></div>
  <nav className="gallery-links" aria-label="Project details">{projects.map(p=><Link key={p.slug} href={"/projects/"+p.slug+"/"}>{p.title} <span aria-hidden="true">↗</span></Link>)}</nav>
  <dialog ref={dialog} aria-labelledby="project-title" onClose={()=>show(false)} onKeyDown={e=>{
  if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1);
@@ -87,7 +95,7 @@ export function Reveal(){
  useEffect(()=>{
  if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("seen");observer.unobserve(e.target)}}));
- document.querySelectorAll(".reveal, .project-card").forEach(el=>observer.observe(el));return ()=>observer.disconnect();
+ document.querySelectorAll(".reveal, .mosaic-piece").forEach(el=>observer.observe(el));return ()=>observer.disconnect();
  },[]);
  return null;
 }
