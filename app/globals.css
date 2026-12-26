@@ -238,19 +238,22 @@ dialog a{display:inline-block;padding:12px}
 }
 @media(prefers-reduced-motion:no-preference){
  #projects .mosaic-piece{
-  transition:transform .45s cubic-bezier(.2,.7,.25,1),box-shadow .45s ease;
+  z-index:0;
+  transition:transform .45s ease,scale .52s cubic-bezier(.22,.68,.27,1),box-shadow .52s ease,z-index 0s .52s;
  }
  #projects .mosaic-piece:has(:focus-visible){
   z-index:2;transform:perspective(950px) translateZ(12px);
  }
 }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
- #projects .thumb img{transition:transform .72s cubic-bezier(.22,.65,.3,1)}
- #projects .thumb:is(:hover,:focus-visible) img{transform:scale(1.105)}
+ /* Anchor toward the inner edge so the original hit area stays covered. */
+ #projects .mosaic-group-1{transform-origin:65% 85%}
+ #projects .mosaic-group-2{transform-origin:15% 65%}
+ #projects .mosaic-group-3{transform-origin:35% 15%}
+ #projects .mosaic-group-4{transform-origin:85% 35%}
  #projects .mosaic-piece:hover picture:nth-child(2){animation-play-state:paused}
  #projects .mosaic-piece:hover{
-  z-index:2;
-  transform:translateZ(0) scale(1.018);
+  z-index:3;scale:1.15;transition-delay:0s;
   box-shadow:2px 2px 0 #887564,5px 5px 10px #36231138,11px 11px 22px #36231121;
  }
 }
