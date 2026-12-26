@@ -49,7 +49,11 @@ for(const width of [320,390,430,768,1440]){
  await page.waitForSelector('.scene img[alt*="skylight"]');
  await page.locator('#gallery').scrollIntoViewIfNeeded();
  assert.equal(await page.locator('#projects article').count(),5);
- if(width!==320)await page.waitForSelector('.mosaic-piece.seen');
+ assert.deepEqual(await page.locator('.mosaic-piece').evaluateAll(nodes=>nodes.map(n=>n.querySelectorAll('picture').length)),[1,2,2,2,2]);
+ if(width!==320){
+  await page.waitForSelector('.mosaic-piece.seen');
+  await button('Pause photo rotation').tap();
+ }
  const animation=await page.locator('.mosaic-piece').first().evaluate(el=>getComputedStyle(el).animationName);
  assert.equal(animation,width===320?'none':'unveil');
  const first=button('Enlarge Wood & slate tones');
@@ -70,7 +74,7 @@ for(const width of [320,390,430,768,1440]){
  const viewed=new Set();
  for(const thumb of await page.locator('#projects .thumb').all()){
    await thumb.scrollIntoViewIfNeeded();
-   const src=await thumb.locator('img').evaluate(async img=>{await img.decode();return img.currentSrc.split('/').pop().split('-')[0]});
+   const src=await thumb.locator('img').first().evaluate(async img=>{await img.decode();return img.currentSrc.split('/').pop().split('-')[0]});
    await thumb.tap();
    await page.locator('dialog[open] img').waitFor();
    const large=await page.locator('dialog img').evaluate(async img=>{await img.decode();return img.currentSrc.split('/').pop().split('-')[0]});

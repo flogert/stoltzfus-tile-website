@@ -213,3 +213,18 @@ dialog a{display:inline-block;padding:12px}
  #projects .mosaic-piece:focus-within{animation:none}
  #projects .thumb span{transition:opacity .35s ease}
 }
+
+.fade-control{color:var(--copper);text-decoration:underline;text-underline-offset:4px;padding:0}
+#projects picture:nth-child(2){opacity:0}
+@keyframes photo-pair{
+ 0%,35%,100%{opacity:0}
+ 50%,85%{opacity:1}
+}
+@media(prefers-reduced-motion:no-preference){
+ #projects .seen picture:nth-child(2){animation:photo-pair 16s ease-in-out infinite}
+ #projects .mosaic-group-2 picture:nth-child(2){animation-delay:2s}
+ #projects .mosaic-group-3 picture:nth-child(2){animation-delay:4s}
+ #projects .mosaic-group-4 picture:nth-child(2){animation-delay:6s}
+ .mosaic-frame[data-paused=true] #projects picture:nth-child(2){animation-play-state:paused}
+}
+@media(prefers-reduced-motion:reduce){.fade-control{display:none}}
