@@ -35,7 +35,7 @@ export function Hero(){
  const [index,set]=useState(0);
  const project=projects[index];
  return <section aria-label="Featured projects" className="hero">
-  <div className="intro"><small>Lancaster County, PA</small><h1>Custom tile<br/> &amp; <em>stone.</em></h1><p>Explore shower details, kitchen backsplashes and tile floors for your home.</p><a href="#gallery" className="button">Explore the gallery</a></div>
+  <div className="intro"><small>Lancaster County, PA</small><h1>Custom tile<br/> &amp; <em>stone.</em></h1><p>We provide tile installation labor for contractors and custom showers, backsplashes and floors for homeowners.</p><a href="#gallery" className="button">Explore the gallery</a></div>
   <div className="scene"><TileScene key={project.slug} id={project.images[0]}/>
    <div className="caption"><Link aria-live="polite" href={"/projects/"+project.slug+"/"}>{project.title}</Link>
     <button aria-label="Previous featured project" onClick={()=>set((index+projects.length-1)%projects.length)}>←</button><button aria-label="Next featured project" onClick={()=>set((index+1)%projects.length)}>→</button>
@@ -66,6 +66,9 @@ export function Gallery(){
   <path pathLength="1" d="M201 31 L227 5 336 114 227 223 201 197"/>
  </svg>
  <div className="grid" id="projects">
+ <svg className="diamond-line" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+  <path pathLength="1" d="M0 0 H100 V100 H0 Z" fill="none" vectorEffect="non-scaling-stroke"/>
+ </svg>
  {[["rain"],["niche","skylight"],["bench","corner"],["sprays","mosaic"],["graphite","hooks"]].map(([id,alternate],group)=>{
   const other=slides.findIndex(slide=>slide.id===alternate);
   const i=slides.findIndex(slide=>slide.id===id);

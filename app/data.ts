@@ -3,7 +3,8 @@ export const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 export const site = (process.env.NEXT_PUBLIC_SITE_URL || "https://flogert.github.io" + base).replace(/\/$/,"");
 export const contact = {
   email: process.env.NEXT_PUBLIC_ESTIMATE_EMAIL,
-  phone: process.env.NEXT_PUBLIC_PHONE,
+  phone: "+16109147971",
+  displayPhone: "610-914-7971",
   endpoint: process.env.NEXT_PUBLIC_ESTIMATE_ENDPOINT,
   reviews: process.env.NEXT_PUBLIC_GOOGLE_REVIEWS_URL
 };
@@ -36,6 +37,10 @@ export const projects:Project[] = [
   {slug:"graphite-and-glass",title:"Graphite & glass",service:"bathrooms",images:["graphite"],text:"A black frame outlines the glass enclosure and echoes the dark hexagonal floor outside the shower.",detail:"Gray wall tile wraps around the window, with a lighter mosaic underfoot inside the glass."},
 ];
 export const faq = [
+ ["Can I hire LANCO for tile installation labor in Lancaster County?","Yes. Contractors can call 610-914-7971 with the job location, tile specifications, approximate square footage and target start date to discuss labor and availability."],
+ ["Can you install tile in my home?","Yes. LANCO installs shower tile, kitchen backsplashes and floors in Lancaster County, PA. Call 610-914-7971 to discuss your space and request an estimate."],
+ ["What should a contractor include in a tile bid request?","Share plans, tile sizes, layout details and the installation schedule. Specify who will supply materials and handle demolition, substrate preparation and waterproofing."],
+ ["When should I schedule tile installation on a renovation?","Discuss the job before setting the final trade schedule. Confirm when the site will be ready, when materials arrive and when other trades need access."],
  ["What should I include in an estimate request?","Include the town, room dimensions and the finish you have in mind. A wide photo and one close-up of any damaged areas help explain the scope."],
  ["Can I use large tile on a shower floor?","The drain position and slope matter. A small mosaic can follow multiple slopes, while a linear drain can allow larger pieces. Check the tile’s wet-area rating."],
  ["What affects the installation schedule?","Demolition, subfloor repairs, waterproofing and curing time can all affect timing. Ask when the room will be ready for use."],
