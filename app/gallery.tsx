@@ -20,9 +20,9 @@ function TileScene({id,previous}:{id:string;previous:string}){
   <Photo id={id} hero/>
   {!finished&&<div className="tile-layers" data-transition={!!previous} aria-hidden="true">
    {delays.map((delay,i)=><span key={i} className="tile-piece" style={{animationDelay:delay+"ms",...(previous?{
-     backgroundImage:"url("+JSON.stringify(previous)+")",
-     clipPath:"inset("+Math.floor(i/5)*25+"% "+(4-i%5)*20+"% "+(3-Math.floor(i/5))*25+"% "+i%5*20+"%)"
-    }:{})}}
+     "--previous":"url("+JSON.stringify(previous)+")",
+     "--left":-(i%5)*20+"cqw","--top":-Math.floor(i/5)*25+"cqh"
+    }:{})} as React.CSSProperties}
     onAnimationEnd={()=>{if(i===delays.length-1)setFinished(true)}}/>)}
   </div>}
  </div>;
