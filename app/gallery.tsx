@@ -4,29 +4,22 @@ import Link from "next/link";
 import {projects,photos,detailTitles} from "./data";
 import Photo from "./photo";
 
-// Each piece uses the same full-scene image and a different crop.
-const pieces=Array.from({length:20},(_,i)=>{
- const row=Math.floor(i/5),col=i%5;
- return {row,col,delay:(row*5+(row%2===0?col:4-col))*46};
-});
+// Reveal the responsive photo in diagonal courses without loading duplicate crops.
+const delays=Array.from({length:20},(_,i)=>Math.floor(i/5)*122+(i%5)*102);
 function TileScene({id}:{id:string}){
- const [loaded,setLoaded]=useState(false);
  const [finished,setFinished]=useState(false);
+ const [ready,setReady]=useState(false);
  const scene=useRef<HTMLDivElement>(null);
  useEffect(()=>{
   const img=scene.current?.querySelector("img");
-  if(img)img.decode().then(()=>setLoaded(true)).catch(()=>{});
+  if(img?.complete)img.decode().then(()=>setReady(true)).catch(()=>setFinished(true));
  },[]);
- return <div ref={scene} className="tile-scene" data-laying={loaded&&!finished?"true":"false"}
-  onLoadCapture={e=>{if(e.target instanceof HTMLImageElement)setLoaded(true)}}>
+ return <div ref={scene} className="tile-scene" data-ready={ready} data-laying={ready&&!finished}
+  onLoadCapture={()=>setReady(true)} onErrorCapture={()=>setFinished(true)}>
   <Photo id={id} hero/>
-  {loaded&&!finished&&<div className="tile-layers" aria-hidden="true">
-   {pieces.map(({row,col,delay},i)=><span key={i} className="tile-piece"
-    style={{backgroundImage:`url(${process.env.NEXT_PUBLIC_BASE_PATH||""}/media/${id}-960.webp)`,
-     clipPath:`inset(${row*25}% ${(4-col)*20}% ${(3-row)*25}% ${col*20}%)`,
-     animationDelay:delay+"ms","--tile-x":(col%2===0?"-6px":"6px"),
-     "--tile-y":"8px"} as React.CSSProperties}
-    onAnimationEnd={()=>{if(i===15)setFinished(true)}}/>)}
+  {!finished&&<div className="tile-layers" aria-hidden="true">
+   {delays.map((delay,i)=><span key={i} className="tile-piece" style={{animationDelay:delay+"ms"}}
+    onAnimationEnd={()=>{if(i===delays.length-1)setFinished(true)}}/>)}
   </div>}
  </div>;
 }
@@ -35,9 +28,14 @@ export function Hero(){
  const [index,set]=useState(0);
  const project=projects[index];
  return <section aria-label="Featured projects" className="hero">
-  <div className="intro"><small>Lancaster County, PA</small><h1>Custom tile<br/> &amp; <em>stone.</em></h1><p>We provide tile installation labor for contractors and custom showers, backsplashes and floors for homeowners.</p><a href="#gallery" className="button">Explore the gallery</a></div>
+  <div className="intro">
+   <small>LANCO Tile and Stone</small>
+   <h1>Professional tile work in <em>Lancaster County</em></h1>
+   <p>Tile installation for contractors and homeowners across Lancaster County, PA. From shower niches to full tile floors, explore the details of our work.</p>
+   <div className="hero-actions"><a href="#gallery" className="button">View projects</a><a href="#contact">Request an estimate</a></div>
+  </div>
   <div className="scene"><TileScene key={project.slug} id={project.images[0]}/>
-   <div className="caption"><Link aria-live="polite" href={"/projects/"+project.slug+"/"}>{project.title}</Link>
+   <div className="caption"><span aria-hidden="true">0{index+1} / 0{projects.length}</span><Link aria-live="polite" href={"/projects/"+project.slug+"/"}>{project.title}</Link>
     <button aria-label="Previous featured project" onClick={()=>set((index+projects.length-1)%projects.length)}>←</button><button aria-label="Next featured project" onClick={()=>set((index+1)%projects.length)}>→</button>
    </div>
   </div>

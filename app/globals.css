@@ -144,26 +144,17 @@ dialog a{display:inline-block;padding:12px}
 @keyframes lift{from{transform:translateY(12px)}to{transform:none}}
 @media(prefers-reduced-motion:no-preference){dialog[open]{animation:lift .28s ease-out}}
 
-/* Set the photograph in a quick, alternating course of tiles. */
+
 .tile-scene{position:absolute;inset:0;overflow:hidden}
 .tile-layers{display:none}
-@keyframes set-tile{
- from{opacity:0;transform:translate(var(--tile-x),var(--tile-y)) scale(.985)}
- 65%{opacity:1;transform:translate(0,-2px) scale(1)}
- to{opacity:1;transform:none}
-}
-@media(prefers-reduced-motion:no-preference){
- .tile-scene[data-laying=true]>picture{opacity:0}
- .tile-layers{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none}
- .tile-piece{position:absolute;inset:0;background-position:center;background-size:cover;
-  background-repeat:no-repeat;animation:set-tile .30s cubic-bezier(.2,.7,.25,1) both}
-}
-
-
-/* Tile placement settles without a bounce. */
-@keyframes set-tile{
- from{opacity:0;transform:translate(var(--tile-x),var(--tile-y))}
- to{opacity:1;transform:translate(0,0)}
+@media(scripting:enabled) and (prefers-reduced-motion:no-preference){
+ .tile-layers{display:grid;position:absolute;inset:0;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(4,1fr);pointer-events:none;overflow:hidden}
+ .tile-piece{background:#e8dfd2;margin:-.5px;transform-origin:bottom}
+ .tile-scene[data-ready=true] .tile-piece{animation:set-tile .88s cubic-bezier(.32,0,.18,1) both}
+ @keyframes set-tile{
+  from{opacity:1;transform:scaleY(1)}
+  to{opacity:0;transform:scaleY(0)}
+ }
 }
 @keyframes unveil{
  from{opacity:0;transform:translateY(8px)}
@@ -223,7 +214,7 @@ dialog a{display:inline-block;padding:12px}
 .gallery-links{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;margin-top:18px}
 .gallery-links a{display:inline-flex;align-items:center;gap:6px;min-height:44px;text-decoration:underline}
 @media(prefers-reduced-motion:no-preference){
- .tile-piece{animation-duration:.65s;animation-timing-function:cubic-bezier(.22,.65,.3,1)}
+
  #projects .mosaic-piece.seen{animation:unveil 1s cubic-bezier(.22,.65,.3,1) backwards;animation-delay:var(--card-delay,0ms)}
  #projects .mosaic-piece:focus-within{animation:none}
  #projects .thumb span{transition:opacity .35s ease}
@@ -297,4 +288,29 @@ dialog a{display:inline-block;padding:12px}
  html{scroll-padding-top:98px}
  .dock{display:none}
  footer{padding-bottom:55px}
+}
+
+.hero{background:#f5f0e8;grid-template-columns:47% 53%}
+.intro{padding:clamp(36px,4vw,72px) 3.5vw clamp(36px,4vw,72px) max(5.5vw,(100vw - 1360px)/2)}
+.intro small{display:flex;align-items:center;gap:14px}
+.intro small:before{content:"";width:34px;height:2px;background:#b48035}
+.intro h1{font-size:clamp(44px,5.1vw,84px);line-height:1.02;margin:24px 0;text-wrap:balance}
+.intro h1 em{display:block;color:#88471e}
+.intro p{max-width:42ch;color:#584b40;font-size:clamp(16px,1.23vw,20px)}
+.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px}
+.hero-actions a{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
+.scene{min-height:100%;height:clamp(560px,75svh,850px)}
+.caption{padding:100px 5% 28px;gap:14px}
+.caption span{font-size:13px;letter-spacing:.1em;border-right:1px solid #fff8;padding-right:14px}
+.caption a{font:clamp(18px,1.7vw,30px) Georgia,serif}
+@media(max-width:720px){
+ .hero{grid-template-columns:minmax(0,1fr)}
+ .intro{padding:32px 5%}
+ .intro h1{font-size:clamp(35px,10.2vw,60px);margin:16px 0}
+ .intro p{margin:0 0 18px}
+ .hero-actions{gap:14px;font-size:clamp(14px,3.8vw,16px)}
+ .hero-actions .button{padding:10px 14px;font-size:inherit}
+ .scene{height:clamp(340px,100vw,520px)}
+ .caption{gap:8px;padding-bottom:18px}
+ .caption span{display:none}
 }
