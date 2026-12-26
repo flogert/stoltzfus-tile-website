@@ -10,7 +10,7 @@ export default function Layout({children}:{children:React.ReactNode}){
  return <html lang="en"><body>
  <a className="skip" href="#main">Skip to content</a>
  <header><div className="wrap nav"><Link href="/" aria-label={brand+" home"}><Image priority width={92} height={84} className="logo" src={base+"/media/logo.webp"} alt={brand}/></Link>
- <nav aria-label="Main"><Link href="/#gallery">Projects</Link><Link href="/#contact">Contact</Link></nav>
+ <nav aria-label="Main"><Link href="/#gallery">Projects</Link><Link href="/#reviews">Reviews</Link><Link href="/#contact">Contact</Link></nav>
  <Call/></div></header>
  <main id="main">{children}</main>
  {process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN&&<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({token:process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN})}/>}
