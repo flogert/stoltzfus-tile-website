@@ -92,7 +92,7 @@ for(const width of [320,390,430,768,1440]){
  assert.equal(originals.size,9);
  await button('Close viewer').tap();
  }
- await page.locator('.gallery-links a').first().click();await page.waitForSelector('.detail h1');
+ await first.tap();await page.getByRole('link',{name:'See details'}).click();await page.waitForSelector('.detail h1');
  await page.getByText('Plan a similar project').click();await page.waitForFunction(()=>document.querySelector('input[name=Project]')?.value==='Wood & slate tones');
  assert.deepEqual(errors,[]);console.log(width,'passed');await page.close();
 }

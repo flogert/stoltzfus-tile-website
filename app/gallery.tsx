@@ -3,6 +3,7 @@ import {useState,useRef,useEffect} from "react";
 import Link from "next/link";
 import {projects,photos,detailTitles} from "./data";
 import Photo from "./photo";
+import Call from "./call";
 
 // Reveal the responsive photo in diagonal courses without loading duplicate crops.
 const delays=Array.from({length:20},(_,i)=>Math.floor(i/5)*122+(i%5)*102);
@@ -53,12 +54,12 @@ export function Hero(){
   <div className="intro">
    <small>LANCO Tile and Stone</small>
    <h1>Professional tile work in <em>Lancaster County</em></h1>
-   <p>Tile installation for contractors and homeowners across Lancaster County, PA. From shower niches to full tile floors, explore the details of our work.</p>
-   <div className="hero-actions"><a href="#gallery" className="button">View projects</a><a href="#contact">Request an estimate</a></div>
+   <p>Custom showers, backsplashes and floors for homeowners. Tile installation labor for contractors across Lancaster County, PA.</p>
+   <div className="hero-actions"><Call/><a href="#gallery">View projects</a></div>
   </div>
   <div className="scene" ref={frame}><TileScene previous={previous} key={project.slug} id={project.images[0]}/>
    <div className="caption"><span aria-hidden="true">0{index+1} / 0{projects.length}</span><Link aria-live="off" href={"/projects/"+project.slug+"/"}>{project.title}</Link>
-    <button className="auto-toggle" aria-label={paused?"Resume featured projects":"Pause featured projects"} onClick={()=>pause(!paused)}>{paused?"▷":"Ⅱ"}</button>
+    <button className="auto-toggle" aria-label={paused?"Resume featured projects":"Pause featured projects"} onClick={()=>pause(!paused)}><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d={paused?"M4 2L16 9 4 16Z":"M4 2H7V16H4ZM11 2H14V16H11Z"}/></svg></button>
     <button aria-label="Previous featured project" onClick={()=>advance(-1)}>←</button><button aria-label="Next featured project" onClick={()=>advance(1)}>→</button>
    </div>
   </div>
@@ -81,7 +82,7 @@ export function Gallery({slug}:{slug?:string}){
  return <>{slug?<div className="grid project-photos">{slides.map(({id,title},i)=>
   <button key={id} aria-label={"Enlarge "+title} aria-haspopup="dialog" onClick={()=>launch(i)}><Photo id={id} hero={i===0}/></button>
  )}</div>:<section className="wrap block" id="gallery" aria-labelledby="gallery-heading">
- <small>LANCO Tile and Stone</small><h2 id="gallery-heading">Project gallery</h2>
+ <small>Selected installations</small><h2 id="gallery-heading">Our projects</h2>
  <button className="fade-control" onClick={()=>pause(!paused)}>{paused?"Resume":"Pause"} photo rotation</button>
  <div className="mosaic-frame" data-paused={paused||open}>
  <svg className="gallery-gold" viewBox="0 0 340 228" aria-hidden="true" focusable="false" fill="none">
@@ -106,7 +107,6 @@ export function Gallery({slug}:{slug?:string}){
  })}
  </div></div>
  <button className="button all-photos" aria-haspopup="dialog" onClick={()=>launch(0)}>View all {slides.length} photos</button>
- <nav className="gallery-links" aria-label="Project details">{projects.map(p=><Link key={p.slug} href={"/projects/"+p.slug+"/"}>{p.title} <span aria-hidden="true">↗</span></Link>)}</nav>
  </section>}
  <dialog ref={dialog} aria-labelledby="project-title" onClose={()=>show(false)} onKeyDown={e=>{
  if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1);

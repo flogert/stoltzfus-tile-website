@@ -6,7 +6,7 @@ export const contact = {
   phone: "+16109147971",
   displayPhone: "610-914-7971",
   endpoint: process.env.NEXT_PUBLIC_ESTIMATE_ENDPOINT,
-  reviews: process.env.NEXT_PUBLIC_GOOGLE_REVIEWS_URL
+  reviews: "https://www.google.com/maps/place/LANCO+Tile+and+Stone/@40.1337954,-75.9163607,17z/data=!4m18!1m9!3m8!1s0x89c669be1e09f659:0x8977690a60e43444!2sLANCO+Tile+and+Stone!8m2!3d40.1337954!4d-75.9137858!9m1!1b1!16s%2Fg%2F11k3xylf51!3m7!1s0x89c669be1e09f659:0x8977690a60e43444!8m2!3d40.1337954!4d-75.9137858!9m1!1b1!16s%2Fg%2F11k3xylf51?entry=ttu"
 };
 export const photos: Record<string,string> = {
   graphite:"Black-framed glass shower with gray wall tile and a dark hexagon bathroom floor",
