@@ -48,7 +48,7 @@ for(const width of [320,390,430,768,1440]){
  await button('Next featured project').tap();
  await page.waitForSelector('.scene img[alt*="skylight"]');
  await page.locator('#gallery').scrollIntoViewIfNeeded();
- assert.equal(await page.locator('#projects article').count(),9);
+ assert.equal(await page.locator('#projects article').count(),5);
  if(width!==320)await page.waitForSelector('.mosaic-piece.seen');
  const animation=await page.locator('.mosaic-piece').first().evaluate(el=>getComputedStyle(el).animationName);
  assert.equal(animation,width===320?'none':'unveil');
@@ -77,7 +77,16 @@ for(const width of [320,390,430,768,1440]){
    assert.equal(src,large);viewed.add(src);
    await button('Close viewer').tap();
  }
- console.log('Verified photos',Array.from(viewed));assert.equal(viewed.size,9);
+ assert.equal(viewed.size,5);
+ await button('View all 9 photos').tap();
+ const originals=new Set();
+ for(let i=0;i<9;i++){
+  await page.locator('dialog p').filter({hasText:(i+1)+' of 9'}).waitFor();
+  originals.add(await page.locator('dialog img').evaluate(async img=>{await img.decode();return img.currentSrc}));
+  if(i<8)await button('Next photo').tap();
+ }
+ assert.equal(originals.size,9);
+ await button('Close viewer').tap();
  }
  await page.locator('.gallery-links a').first().click();await page.waitForSelector('.detail h1');
  await page.getByText('Plan a similar project').click();await page.waitForFunction(()=>document.querySelector('input[name=Project]')?.value==='Wood & slate tones');

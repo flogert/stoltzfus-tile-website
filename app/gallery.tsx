@@ -59,17 +59,16 @@ export function Gallery(){
  return <section className="wrap block" id="gallery" aria-labelledby="gallery-heading">
  <small>LANCO Tile and Stone</small><h2 id="gallery-heading">Project gallery</h2>
  <div className="mosaic-frame"><div className="grid" id="projects">
- {[[0],[1,2],[3,4],[5,6],[7,8]].map((indices,group)=>
- <div key={group} className={"mosaic-piece mosaic-group-"+group}
-  style={{"--card-delay":group*110+"ms"} as React.CSSProperties}>
- {indices.filter(i=>i<slides.length).map(i=>{
-  const {id,title}=slides[i];
-  return <article key={id} className="project-card">
-   <button className="thumb" aria-label={"Enlarge "+title} aria-haspopup="dialog" onClick={()=>launch(i)}><Photo id={id} decorative/><span aria-hidden="true">＋</span></button>
+ {["rain","niche","skylight","bench","graphite"].map((id,group)=>{
+  const i=slides.findIndex(slide=>slide.id===id);
+  if(i<0)return null;
+  return <article key={id} className={"mosaic-piece mosaic-group-"+group}
+   style={{"--card-delay":group*110+"ms"} as React.CSSProperties}>
+   <button className="thumb" aria-label={"Enlarge "+slides[i].title} aria-haspopup="dialog" onClick={()=>launch(i)}><Photo id={id} decorative/><span aria-hidden="true">＋</span></button>
   </article>
  })}
- </div>)}
  </div></div>
+ <button className="button all-photos" aria-haspopup="dialog" onClick={()=>launch(0)}>View all {slides.length} photos</button>
  <nav className="gallery-links" aria-label="Project details">{projects.map(p=><Link key={p.slug} href={"/projects/"+p.slug+"/"}>{p.title} <span aria-hidden="true">↗</span></Link>)}</nav>
  <dialog ref={dialog} aria-labelledby="project-title" onClose={()=>show(false)} onKeyDown={e=>{
  if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1);
