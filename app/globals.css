@@ -274,3 +274,14 @@ dialog a{display:inline-block;padding:12px}
 @media(scripting:enabled) and (prefers-reduced-motion:no-preference){
  .mosaic-frame:not(:has(.mosaic-piece.seen)) .gallery-gold{visibility:hidden}
 }
+
+/* Fine gold frame around the photo mosaic, clear of the tile edges. */
+#projects{
+ outline:clamp(1.5px,.23vw,3px) solid #b48035;
+ outline-offset:clamp(3px,.5vw,7px);
+}
+@media(max-width:720px){
+ .mosaic-frame{aspect-ratio:340/264}
+ .gallery-gold{transform:scaleY(1.15)}
+ #projects{width:45%}
+}
